@@ -41,8 +41,9 @@ source env.sh
 
 # 3. 运行自测（示例：基础集）
 cd <triton-cpu>
+mapfile -t BASIC < <(grep -v '^\s*$' <本仓库>/lists/basic.nodeids.txt)   # nodeid 可能含空格，用数组传参
 TRITON_CACHE_DIR=$(mktemp -d) OMP_NUM_THREADS=1 \
-  python -m pytest $(cat <本仓库>/lists/basic.nodeids.txt) --device cpu -q -n 4
+  python -m pytest "${BASIC[@]}" --device cpu -q -n 4
 ```
 
 参数说明：
